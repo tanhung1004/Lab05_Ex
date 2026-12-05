@@ -28,7 +28,8 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 
 - [x] Ghép Provider từ Exercise 0.1 với grid từ Exercise 0.2 trong một UI shell.
 - [x] Tạo điều hướng tab; trang Evidence truyền danh sách clips vào grid.
-- [ ] Chạy app, rà soát responsive và trạng thái rỗng/lỗi.
+- [x] Cài dependency, chạy Vite và API; `npm run build` thành công, Vite trả HTTP 200 và `/api/health` trả trạng thái `ok`.
+- [ ] Rà soát trực quan responsive và trạng thái rỗng/lỗi trong browser.
 - [ ] Dùng React DevTools Profiler: xác nhận đổi trang không render lại `ThemeToggle`; lưu lại cách kiểm chứng/kết quả.
 - [x] Có tối thiểu hai commit nguyên tử cho các thay đổi Sprint 1 theo đề (Exercise 0.1 và 0.2).
 - **Commit gợi ý:** `feat(sprint-1): integrate evidence dashboard shell`
