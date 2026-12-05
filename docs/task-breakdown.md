@@ -29,8 +29,8 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Ghép Provider từ Exercise 0.1 với grid từ Exercise 0.2 trong một UI shell.
 - [x] Tạo điều hướng tab; trang Evidence truyền danh sách clips vào grid.
 - [x] Cài dependency, chạy Vite và API; `npm run build` thành công, Vite trả HTTP 200 và `/api/health` trả trạng thái `ok`.
-- [x] Rà soát trực quan responsive và trạng thái rỗng/lỗi trong browser.
-- [x] Dùng React DevTools Profiler: xác nhận đổi trang không render lại `ThemeToggle`; lưu lại cách kiểm chứng/kết quả.
+- [ ] Rà soát trực quan responsive và trạng thái rỗng/lỗi trong browser.
+- [ ] Dùng React DevTools Profiler: xác nhận đổi trang không render lại `ThemeToggle`; lưu lại cách kiểm chứng/kết quả.
 - [x] Có tối thiểu hai commit nguyên tử cho các thay đổi Sprint 1 theo đề (Exercise 0.1 và 0.2).
 - **Commit gợi ý:** `feat(sprint-1): integrate evidence dashboard shell`
 
@@ -43,7 +43,7 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Disconnect observer và pause video khi unmount.
 - [x] Dùng CSS keyframes cho marquee; thêm nút âm thanh semantic, accessible và điều khiển được bằng bàn phím.
 - [x] Build frontend thành công với `npm run build`.
-- [x] Kiểm tra thực tế scroll snap và auto-play/pause trên browser.
+- [ ] Kiểm tra thực tế scroll snap và auto-play/pause trên browser.
 - **Commit gợi ý:** `feat(exercise-1.1): add observer-driven vertical reels`
 
 ## Exercise 1.2 — Express 5, Mongoose 8 & Atomic `$inc`
@@ -53,7 +53,7 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Tạo `PATCH /api/v2/reels/:id/endorse` dùng `findByIdAndUpdate` với `$inc`, `new: true`, `runValidators: true`.
 - [x] Trả 404 khi không tìm thấy reel; chuyển lỗi bất đồng bộ qua middleware Express 5.
 - [x] Smoke check: id sai trả 400; DB chưa cấu hình trả 503; `npm audit fix` báo 0 vulnerabilities.
-- [ ] Với MongoDB đang chạy, kiểm tra cập nhật thành công, reel không tồn tại trả 404 và các endorse đồng thời không làm mất lượt.
+- [x] Với MongoDB local, kiểm tra cập nhật thành công, reel không tồn tại trả 404 và 20 endorse đồng thời không làm mất lượt (temporary test DB đã được xóa sau kiểm tra).
 - **Commit gợi ý:** `feat(exercise-1.2): add atomic reel endorsement endpoint`
 
 ## Sprint 2 — Handcam Reels & Atomic Petition Counter
@@ -62,7 +62,7 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Đồng bộ số lượt trả về và xử lý trạng thái đang gửi/lỗi.
 - [x] Build frontend thành công sau khi nối API.
 - [ ] Cuộn nhanh qua reels để xác nhận video ngoài viewport tự pause.
-- [ ] Gửi nhiều thao tác endorse đồng thời và kiểm chứng số đếm không bị mất cập nhật.
+- [x] Gửi 20 thao tác endorse đồng thời; các response có count 1–20 và tổng persisted bằng 20.
 - **Commit gợi ý:** `feat(sprint-2): connect reels to atomic endorsement API`
 
 ## Exercise 2.1 — WebSocket Cleanup & Firebase Modular SDK
@@ -96,7 +96,7 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Dùng chung `queryEvidenceClips` với UI; tìm theo player, xác thực input và giới hạn kết quả tối đa 10 clip.
 - [x] Unregister tool khi component/hook unmount, kể cả khi đăng ký bất đồng bộ vừa hoàn tất.
 - [x] Hiển thị trạng thái fallback để trang evidence vẫn dùng được khi WebMCP thiếu hoặc lỗi.
-- [ ] Thử đăng ký/unregister trên browser có triển khai `navigator.modelContext`.
+- [ ] Thử đăng ký/unregister trên browser có triển khai `document.modelContext` hoặc `navigator.modelContext`.
 - **Commit gợi ý:** `feat(exercise-3.1): expose read-only evidence search tool`
 
 ## Exercise 3.2 — Human-in-the-Loop, `llms.txt` & React Upgrade
@@ -116,6 +116,13 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - **Cùng một luồng chức năng:** Exercise 2.1 (client realtime) và 2.2 (server streaming/auth).
 - **Nhóm agentic riêng:** Exercise 3.1/3.2 thêm khả năng khám phá công cụ, xác nhận thao tác và tài liệu cho agent. Ảnh đề không yêu cầu ghép chúng vào Sprint 1/2.
 - Mỗi nhóm vẫn nằm trong cùng repo để dùng chung app/server khi cần; không cần tạo repo con cho từng exercise.
+
+## Còn chờ môi trường/kiểm thử
+
+- MongoDB local hiện là standalone: atomic endorsement đã được kiểm tra trên database tạm, còn Change Streams cần replica set.
+- Firebase/Pusher live flow cần cấu hình các biến trong `client/.env.example` và `server/.env.example`; các mẫu hiện để trống.
+- Browser thật cần kiểm tra scroll-pause, responsive/empty/error UI, React Profiler, WebMCP registration và confirm/cancel.
+- Chưa có membership store cho rooms: API chấp nhận Firebase user hợp lệ với room ID đúng định dạng; chính sách private-room cần được chốt trước khi dùng dữ liệu riêng tư.
 
 ## Quy ước commit
 
