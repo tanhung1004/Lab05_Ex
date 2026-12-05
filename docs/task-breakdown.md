@@ -4,33 +4,33 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 
 ## Exercise 0.1 — Pure useReducer & Split Context
 
-- [ ] Khảo sát FormContext và component đang đọc/cập nhật state từ Lab 4.
-- [ ] Định nghĩa state ban đầu (`theme`, `activeTab`) và action rõ ràng.
-- [ ] Viết `appReducer(state, action)` thuần: không sửa state cũ, không side effect; xử lý action không hợp lệ an toàn.
-- [ ] Tạo `AppStateContext` và `AppDispatchContext`; Provider dùng `useReducer` và lồng hai provider.
-- [ ] Tách custom hooks đọc state và dispatch; xử lý trường hợp hook dùng ngoài Provider.
-- [ ] Chuyển các consumer sang đúng context để component chỉ cần dispatch không render lại khi state đổi.
-- [ ] Sửa `class` thành `className`, đảo logic toggle `dataset.theme`, loại bỏ side effect khỏi reducer.
+- [x] Kiểm tra repo khung: không có source FormContext/Lab 4; thiết kế Provider theo yêu cầu slide.
+- [x] Định nghĩa state ban đầu (`theme`, `activeTab`) và action rõ ràng.
+- [x] Viết `appReducer(state, action)` thuần: không sửa state cũ, không side effect; xử lý action không hợp lệ an toàn.
+- [x] Tạo `AppStateContext` và `AppDispatchContext`; Provider dùng `useReducer` và lồng hai provider.
+- [x] Tách custom hooks đọc state và dispatch; xử lý trường hợp hook dùng ngoài Provider.
+- [x] Chuyển các consumer sang đúng context; `ThemeToggle` chỉ dùng dispatch context.
+- [x] Dùng `className`, đồng bộ `dataset.theme` theo state trong effect của Provider, không đặt side effect trong reducer.
 - **Commit gợi ý:** `feat(exercise-0.1): add pure reducer and split contexts`
 
 ## Exercise 0.2 — Zero-Effect Pagination & Container Queries
 
-- [ ] Xác định nguồn dữ liệu clips và props của `EvidenceGrid`/`EvidenceCard`.
-- [ ] Khởi tạo state danh sách bằng `useState([])` đúng kiểu.
-- [ ] Tính `totalPages`, chỉ số đầu và `visibleItems` trực tiếp trong render; không lưu mảng đã cắt bằng `useEffect`.
-- [ ] Thêm điều hướng trang, giới hạn trang hợp lệ khi dữ liệu thay đổi và empty state.
-- [ ] Dùng `_id` làm React key cho card.
-- [ ] Thay kích thước container cố định bằng `100dvh` và CSS container queries/units.
-- [ ] Đảm bảo nút thao tác có vùng bấm tối thiểu 44×44px và bố cục hoạt động trên màn hình hẹp.
+- [x] Xác định props `clips`, `page`, `pageSize` của `EvidenceGrid` và props `clip` của `EvidenceCard`.
+- [x] Khởi tạo state danh sách từ mảng clip demo; dữ liệu thật sẽ được nối ở task API.
+- [x] Tính `totalPages`, chỉ số đầu và `visibleItems` trực tiếp trong render; không lưu mảng đã cắt bằng `useEffect`.
+- [x] Thêm điều hướng trang, giới hạn trang hiển thị hợp lệ và empty state.
+- [x] Dùng `_id` làm React key cho card.
+- [x] Dùng `100dvh` cùng CSS container queries/units, không đặt chiều rộng cứng cho grid.
+- [x] Đảm bảo nút phân trang cao 44px và bố cục co về một cột trên màn hình hẹp.
 - **Commit gợi ý:** `feat(exercise-0.2): derive pagination and make grid responsive`
 
 ## Sprint 1 — Evidence Dashboard Shell
 
-- [ ] Ghép Provider từ Exercise 0.1 với grid từ Exercise 0.2 trong một UI shell.
-- [ ] Tạo điều hướng/tab và luồng dữ liệu clips thống nhất.
+- [x] Ghép Provider từ Exercise 0.1 với grid từ Exercise 0.2 trong một UI shell.
+- [x] Tạo điều hướng tab; trang Evidence truyền danh sách clips vào grid.
 - [ ] Chạy app, rà soát responsive và trạng thái rỗng/lỗi.
 - [ ] Dùng React DevTools Profiler: xác nhận đổi trang không render lại `ThemeToggle`; lưu lại cách kiểm chứng/kết quả.
-- [ ] Có tối thiểu hai commit nguyên tử cho các thay đổi Sprint 1 theo đề.
+- [x] Có tối thiểu hai commit nguyên tử cho các thay đổi Sprint 1 theo đề (Exercise 0.1 và 0.2).
 - **Commit gợi ý:** `feat(sprint-1): integrate evidence dashboard shell`
 
 ## Exercise 1.1 — 60fps Vertical Reels & IntersectionObserver

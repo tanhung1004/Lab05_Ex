@@ -131,3 +131,129 @@ button {
     max-width: 150px;
   }
 }
+
+.evidence-page {
+  min-height: 100dvh;
+  container-type: inline-size;
+}
+
+.evidence-heading h1 {
+  margin: 18px 0 0;
+  font-size: clamp(2.25rem, 7cqi, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.evidence-heading .intro {
+  margin-top: 14px;
+}
+
+.evidence-results {
+  margin-top: clamp(24px, 3cqi, 40px);
+}
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2cqi, 20px);
+}
+
+.evidence-card {
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.evidence-card__preview {
+  display: grid;
+  min-height: 150px;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  color: #8ca2be;
+  background: linear-gradient(140deg, #1b2b42, #101722 72%);
+  font: 700 0.8rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: 0.16em;
+}
+
+.evidence-card__body {
+  padding: clamp(14px, 2cqi, 20px);
+}
+
+.evidence-card__player {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.evidence-card h3 {
+  margin: 8px 0 0;
+  color: var(--text-main);
+  font-size: 1.05rem;
+}
+
+.evidence-card__description {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.evidence-empty {
+  margin: 0;
+  padding: 28px;
+  border: 1px dashed var(--surface-border);
+  border-radius: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.page-button {
+  min-width: 88px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.page-button:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.page-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.page-status {
+  min-width: 92px;
+  color: var(--text-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (max-width: 700px) {
+  .evidence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 460px) {
+  .evidence-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

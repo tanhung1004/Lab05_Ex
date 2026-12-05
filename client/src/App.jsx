@@ -3,6 +3,7 @@ import {
   useAppDispatch,
   useAppState,
 } from './context/AppProvider.jsx';
+import EvidencePage from './features/evidence/EvidencePage.jsx';
 
 const tabs = [
   { id: 'reels', label: 'Reels' },
@@ -46,29 +47,34 @@ function TabNavigation() {
 
 function ActivePanel() {
   const { activeTab } = useAppState();
+
+  if (activeTab === 'evidence') {
+    return <EvidencePage />;
+  }
+
   const label = tabs.find((tab) => tab.id === activeTab)?.label ?? 'Reels';
 
   return (
-    <section className="panel" aria-live="polite">
+    <main className="panel" aria-live="polite">
       <p className="eyebrow">EXERCISE 0.1 · STATE MANAGEMENT</p>
       <h1>{label}</h1>
       <p className="intro">
         Bộ khung useReducer thuần với context state và dispatch được tách riêng.
       </p>
-    </section>
+    </main>
   );
 }
 
 function DashboardShell() {
   return (
-    <main className="welcome">
+    <div className="welcome">
       <header className="topbar">
         <p className="eyebrow">UIT · S3T · LAB 05</p>
         <ThemeToggle />
       </header>
       <TabNavigation />
       <ActivePanel />
-    </main>
+    </div>
   );
 }
 
