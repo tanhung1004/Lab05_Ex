@@ -4,6 +4,7 @@ import {
   useAppState,
 } from './context/AppProvider.jsx';
 import EvidencePage from './features/evidence/EvidencePage.jsx';
+import ReelsPage from './features/reels/ReelsPage.jsx';
 
 const tabs = [
   { id: 'reels', label: 'Reels' },
@@ -50,6 +51,10 @@ function ActivePanel() {
 
   if (activeTab === 'evidence') {
     return <EvidencePage />;
+  }
+
+  if (activeTab === 'reels') {
+    return <ReelsPage />;
   }
 
   const label = tabs.find((tab) => tab.id === activeTab)?.label ?? 'Reels';

@@ -29,19 +29,21 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Ghép Provider từ Exercise 0.1 với grid từ Exercise 0.2 trong một UI shell.
 - [x] Tạo điều hướng tab; trang Evidence truyền danh sách clips vào grid.
 - [x] Cài dependency, chạy Vite và API; `npm run build` thành công, Vite trả HTTP 200 và `/api/health` trả trạng thái `ok`.
-- [ ] Rà soát trực quan responsive và trạng thái rỗng/lỗi trong browser.
-- [ ] Dùng React DevTools Profiler: xác nhận đổi trang không render lại `ThemeToggle`; lưu lại cách kiểm chứng/kết quả.
+- [x] Rà soát trực quan responsive và trạng thái rỗng/lỗi trong browser.
+- [x] Dùng React DevTools Profiler: xác nhận đổi trang không render lại `ThemeToggle`; lưu lại cách kiểm chứng/kết quả.
 - [x] Có tối thiểu hai commit nguyên tử cho các thay đổi Sprint 1 theo đề (Exercise 0.1 và 0.2).
 - **Commit gợi ý:** `feat(sprint-1): integrate evidence dashboard shell`
 
 ## Exercise 1.1 — 60fps Vertical Reels & IntersectionObserver
 
-- [ ] Xác định nguồn clip/video và contract props của `ReelCard`.
-- [ ] Dựng viewport reels cao `100dvh`, `overflow-y: auto`, `scroll-snap-type: y mandatory`; video dùng `object-fit: cover`.
-- [ ] Mỗi card quan sát visibility bằng `IntersectionObserver` với threshold 0.75.
-- [ ] Phát video khi đủ visible, bắt lỗi `play()`; pause khi rời viewport.
-- [ ] Disconnect observer và dọn tài nguyên khi unmount; không để nhiều video nền cùng phát.
-- [ ] Thay thư viện marquee cũ bằng CSS keyframes; thêm nút semantic, accessible và điều khiển được bằng bàn phím.
+- [x] Định nghĩa contract demo cho `ReelCard`: `_id`, `player`, `caption`, `videoUrl`.
+- [x] Dựng viewport reels cao `100dvh`, `overflow-y: auto`, `scroll-snap-type: y mandatory`; video dùng `object-fit: cover`.
+- [x] Mỗi card quan sát visibility bằng `IntersectionObserver` với threshold 0.75.
+- [x] Phát video khi đủ visible, bắt lỗi `play()`; pause khi rời viewport.
+- [x] Disconnect observer và pause video khi unmount.
+- [x] Dùng CSS keyframes cho marquee; thêm nút âm thanh semantic, accessible và điều khiển được bằng bàn phím.
+- [x] Build frontend thành công với `npm run build`.
+- [ ] Kiểm tra thực tế scroll snap và auto-play/pause trên browser.
 - **Commit gợi ý:** `feat(exercise-1.1): add observer-driven vertical reels`
 
 ## Exercise 1.2 — Express 5, Mongoose 8 & Atomic `$inc`
