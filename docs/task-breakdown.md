@@ -58,8 +58,9 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 
 ## Sprint 2 — Handcam Reels & Atomic Petition Counter
 
-- [ ] Kết nối nút endorse trong `ReelCard` với endpoint PATCH.
-- [ ] Đồng bộ số lượt trả về và xử lý trạng thái đang gửi/lỗi.
+- [x] Kết nối nút endorse trong `ReelCard` với endpoint PATCH.
+- [x] Đồng bộ số lượt trả về và xử lý trạng thái đang gửi/lỗi.
+- [x] Build frontend thành công sau khi nối API.
 - [ ] Cuộn nhanh qua reels để xác nhận video ngoài viewport tự pause.
 - [ ] Gửi nhiều thao tác endorse đồng thời và kiểm chứng số đếm không bị mất cập nhật.
 - **Commit gợi ý:** `feat(sprint-2): connect reels to atomic endorsement API`

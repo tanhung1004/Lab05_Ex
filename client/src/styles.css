@@ -391,6 +391,10 @@ body:has(.reels-viewport) {
 .reel-controls {
   position: absolute;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
   right: max(24px, calc((100vw - 1100px) / 2));
   bottom: calc(8vh + env(safe-area-inset-bottom));
 }
@@ -411,9 +415,26 @@ body:has(.reels-viewport) {
   border-color: #7dd3fc;
 }
 
+.reel-control:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 .reel-control:focus-visible {
   outline: 3px solid #7dd3fc;
   outline-offset: 3px;
+}
+
+.reel-error {
+  max-width: min(300px, calc(100vw - 32px));
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  color: #fff;
+  background: #7f1d1ddd;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 @media (max-width: 600px) {

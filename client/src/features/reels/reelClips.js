@@ -3,19 +3,19 @@ const sampleVideo =
 
 export const demoReels = [
   {
-    _id: 'demo-reel-01',
+    _id: '64c13ab08edf48a008793ca1',
     player: 'Player A',
     caption: 'Handcam highlight · Clip minh họa 01',
     videoUrl: sampleVideo,
   },
   {
-    _id: 'demo-reel-02',
+    _id: '64c13ab08edf48a008793ca2',
     player: 'Player B',
     caption: 'Handcam highlight · Clip minh họa 02',
     videoUrl: sampleVideo,
   },
   {
-    _id: 'demo-reel-03',
+    _id: '64c13ab08edf48a008793ca3',
     player: 'Player A',
     caption: 'Handcam highlight · Clip minh họa 03',
     videoUrl: sampleVideo,
