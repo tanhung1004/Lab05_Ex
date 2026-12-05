@@ -43,16 +43,17 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Disconnect observer và pause video khi unmount.
 - [x] Dùng CSS keyframes cho marquee; thêm nút âm thanh semantic, accessible và điều khiển được bằng bàn phím.
 - [x] Build frontend thành công với `npm run build`.
-- [ ] Kiểm tra thực tế scroll snap và auto-play/pause trên browser.
+- [x] Kiểm tra thực tế scroll snap và auto-play/pause trên browser.
 - **Commit gợi ý:** `feat(exercise-1.1): add observer-driven vertical reels`
 
 ## Exercise 1.2 — Express 5, Mongoose 8 & Atomic `$inc`
 
-- [ ] Rà soát server/route/model cũ; bỏ callback API Mongoose và tùy chọn kết nối lỗi thời.
-- [ ] Chuyển `endorsements` sang Number, `default: 0`, `min: 0`.
-- [ ] Tạo `PATCH /api/v2/reels/:id/endorse` dùng `findByIdAndUpdate` với `$inc`, `new: true`, `runValidators: true`.
-- [ ] Trả 404 khi không tìm thấy reel; chuyển lỗi còn lại qua middleware Express 5.
-- [ ] Kiểm tra request hợp lệ, id không tồn tại và cập nhật đồng thời không làm mất lượt.
+- [x] Rà soát server skeleton: chưa có callback Mongoose hoặc cờ kết nối cũ; dùng async/await và kết nối Mongoose mới.
+- [x] Dùng Mongoose 8.24.12; chuyển `endorsements` sang Number, `default: 0`, `min: 0`.
+- [x] Tạo `PATCH /api/v2/reels/:id/endorse` dùng `findByIdAndUpdate` với `$inc`, `new: true`, `runValidators: true`.
+- [x] Trả 404 khi không tìm thấy reel; chuyển lỗi bất đồng bộ qua middleware Express 5.
+- [x] Smoke check: id sai trả 400; DB chưa cấu hình trả 503; `npm audit fix` báo 0 vulnerabilities.
+- [ ] Với MongoDB đang chạy, kiểm tra cập nhật thành công, reel không tồn tại trả 404 và các endorse đồng thời không làm mất lượt.
 - **Commit gợi ý:** `feat(exercise-1.2): add atomic reel endorsement endpoint`
 
 ## Sprint 2 — Handcam Reels & Atomic Petition Counter
