@@ -1,0 +1,111 @@
+# Lab 05 — Task breakdown
+
+Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm việc và commit riêng sau khi cùng review. Dùng chung repo không có nghĩa là mọi exercise phụ thuộc nhau: chỉ ghép ở các điểm đề ghi rõ. Giữ UI/hooks ở feature riêng trong `client`, API/model ở module riêng trong `server`.
+
+## Exercise 0.1 — Pure useReducer & Split Context
+
+- [ ] Khảo sát FormContext và component đang đọc/cập nhật state từ Lab 4.
+- [ ] Định nghĩa state ban đầu (`theme`, `activeTab`) và action rõ ràng.
+- [ ] Viết `appReducer(state, action)` thuần: không sửa state cũ, không side effect; xử lý action không hợp lệ an toàn.
+- [ ] Tạo `AppStateContext` và `AppDispatchContext`; Provider dùng `useReducer` và lồng hai provider.
+- [ ] Tách custom hooks đọc state và dispatch; xử lý trường hợp hook dùng ngoài Provider.
+- [ ] Chuyển các consumer sang đúng context để component chỉ cần dispatch không render lại khi state đổi.
+- [ ] Sửa `class` thành `className`, đảo logic toggle `dataset.theme`, loại bỏ side effect khỏi reducer.
+- **Commit gợi ý:** `feat(exercise-0.1): add pure reducer and split contexts`
+
+## Exercise 0.2 — Zero-Effect Pagination & Container Queries
+
+- [ ] Xác định nguồn dữ liệu clips và props của `EvidenceGrid`/`EvidenceCard`.
+- [ ] Khởi tạo state danh sách bằng `useState([])` đúng kiểu.
+- [ ] Tính `totalPages`, chỉ số đầu và `visibleItems` trực tiếp trong render; không lưu mảng đã cắt bằng `useEffect`.
+- [ ] Thêm điều hướng trang, giới hạn trang hợp lệ khi dữ liệu thay đổi và empty state.
+- [ ] Dùng `_id` làm React key cho card.
+- [ ] Thay kích thước container cố định bằng `100dvh` và CSS container queries/units.
+- [ ] Đảm bảo nút thao tác có vùng bấm tối thiểu 44×44px và bố cục hoạt động trên màn hình hẹp.
+- **Commit gợi ý:** `feat(exercise-0.2): derive pagination and make grid responsive`
+
+## Sprint 1 — Evidence Dashboard Shell
+
+- [ ] Ghép Provider từ Exercise 0.1 với grid từ Exercise 0.2 trong một UI shell.
+- [ ] Tạo điều hướng/tab và luồng dữ liệu clips thống nhất.
+- [ ] Chạy app, rà soát responsive và trạng thái rỗng/lỗi.
+- [ ] Dùng React DevTools Profiler: xác nhận đổi trang không render lại `ThemeToggle`; lưu lại cách kiểm chứng/kết quả.
+- [ ] Có tối thiểu hai commit nguyên tử cho các thay đổi Sprint 1 theo đề.
+- **Commit gợi ý:** `feat(sprint-1): integrate evidence dashboard shell`
+
+## Exercise 1.1 — 60fps Vertical Reels & IntersectionObserver
+
+- [ ] Xác định nguồn clip/video và contract props của `ReelCard`.
+- [ ] Dựng viewport reels cao `100dvh`, `overflow-y: auto`, `scroll-snap-type: y mandatory`; video dùng `object-fit: cover`.
+- [ ] Mỗi card quan sát visibility bằng `IntersectionObserver` với threshold 0.75.
+- [ ] Phát video khi đủ visible, bắt lỗi `play()`; pause khi rời viewport.
+- [ ] Disconnect observer và dọn tài nguyên khi unmount; không để nhiều video nền cùng phát.
+- [ ] Thay thư viện marquee cũ bằng CSS keyframes; thêm nút semantic, accessible và điều khiển được bằng bàn phím.
+- **Commit gợi ý:** `feat(exercise-1.1): add observer-driven vertical reels`
+
+## Exercise 1.2 — Express 5, Mongoose 8 & Atomic `$inc`
+
+- [ ] Rà soát server/route/model cũ; bỏ callback API Mongoose và tùy chọn kết nối lỗi thời.
+- [ ] Chuyển `endorsements` sang Number, `default: 0`, `min: 0`.
+- [ ] Tạo `PATCH /api/v2/reels/:id/endorse` dùng `findByIdAndUpdate` với `$inc`, `new: true`, `runValidators: true`.
+- [ ] Trả 404 khi không tìm thấy reel; chuyển lỗi còn lại qua middleware Express 5.
+- [ ] Kiểm tra request hợp lệ, id không tồn tại và cập nhật đồng thời không làm mất lượt.
+- **Commit gợi ý:** `feat(exercise-1.2): add atomic reel endorsement endpoint`
+
+## Sprint 2 — Handcam Reels & Atomic Petition Counter
+
+- [ ] Kết nối nút endorse trong `ReelCard` với endpoint PATCH.
+- [ ] Đồng bộ số lượt trả về và xử lý trạng thái đang gửi/lỗi.
+- [ ] Cuộn nhanh qua reels để xác nhận video ngoài viewport tự pause.
+- [ ] Gửi nhiều thao tác endorse đồng thời và kiểm chứng số đếm không bị mất cập nhật.
+- **Commit gợi ý:** `feat(sprint-2): connect reels to atomic endorsement API`
+
+## Exercise 2.1 — WebSocket Cleanup & Firebase Modular SDK
+
+- [ ] Thay credential hardcode bằng biến `VITE_PUSHER_KEY` và `VITE_PUSHER_CLUSTER`; ghi tên biến vào env example, không ghi secret thật.
+- [ ] Tạo `useRealtimeRoom(roomId, onMessage)` với dependency chính xác `[roomId]`.
+- [ ] Khi cleanup: unbind handler, unsubscribe channel, disconnect client.
+- [ ] Chuyển Firebase Auth sang modular SDK: `initializeApp`, `getAuth`, `signInWithPopup`.
+- [ ] Rà soát luồng đăng nhập và cấu hình env cho môi trường local.
+- **Commit gợi ý:** `fix(exercise-2.1): clean realtime subscriptions and modernize auth`
+
+## Exercise 2.2 — MongoDB Change Streams & Token-Verified API
+
+- [ ] Chuẩn hóa message schema: `roomId`, `senderUid`, `senderName`, `role`, nội dung và `timestamps: true`.
+- [ ] Mở Change Stream chỉ cho insert; phát full document và `_id` ổn định cho client.
+- [ ] Đăng ký listener/error handling và đóng stream khi server tắt.
+- [ ] Đọc runtime keys từ `process.env`; cấu hình Firebase Admin phía server.
+- [ ] Middleware xác thực Firebase ID token trước các route được bảo vệ.
+- [ ] Kiểm tra quyền theo room và không trả dữ liệu nhạy cảm trong lỗi.
+- **Commit gợi ý:** `feat(exercise-2.2): stream messages and verify API tokens`
+
+## Exercise 3.1 — React Tools qua `navigator.modelContext`
+
+- [ ] Kiểm tra khả năng hỗ trợ `navigator.modelContext`; không giả định API có mặt ở mọi browser.
+- [ ] Đăng ký tool chỉ đọc `searchEvidenceClips`, mô tả input `player` và schema tham số.
+- [ ] Gọi cùng hàm truy vấn clips mà UI sử dụng, lọc/giới hạn dữ liệu trả về.
+- [ ] Unregister tool khi component/hook unmount.
+- [ ] Kiểm chứng graceful fallback khi WebMCP chưa được hỗ trợ.
+- **Commit gợi ý:** `feat(exercise-3.1): expose read-only evidence search tool`
+
+## Exercise 3.2 — Human-in-the-Loop, `llms.txt` & React Upgrade
+
+- [ ] Với tool làm thay đổi state, gọi `requestUserInteraction` dạng confirm trước request mạng; hủy nếu người dùng từ chối.
+- [ ] Tạo `public/llms.txt` mô tả API, schema, giới hạn tần suất và chính sách bảo mật; nội dung phải khớp server.
+- [ ] Thay styled-components và phosphor-react theo yêu cầu đề bằng CSS Modules/Tailwind và lucide-react; chỉ thêm dependency khi bắt đầu task này.
+- [ ] Rà soát bảo mật: validate input phía server, giới hạn tốc độ phù hợp, không đưa secret vào client.
+- [ ] Kiểm tra luồng confirm/cancel, tài liệu discovery và bản build.
+- **Commit gợi ý:** `feat(exercise-3.2): add consent flow and agent guidance`
+
+## Ranh giới tích hợp theo đề
+
+- **Ghép bắt buộc:** Exercise 0.1 + 0.2 tại Sprint 1; Exercise 1.1 + 1.2 tại Sprint 2.
+- **Cùng một luồng chức năng:** Exercise 2.1 (client realtime) và 2.2 (server streaming/auth).
+- **Nhóm agentic riêng:** Exercise 3.1/3.2 thêm khả năng khám phá công cụ, xác nhận thao tác và tài liệu cho agent. Ảnh đề không yêu cầu ghép chúng vào Sprint 1/2.
+- Mỗi nhóm vẫn nằm trong cùng repo để dùng chung app/server khi cần; không cần tạo repo con cho từng exercise.
+
+## Quy ước commit
+
+- Một commit cho một exercise hoặc một mốc tích hợp được đề yêu cầu.
+- Trước commit: xem `git diff`, chạy các bước kiểm tra liên quan đã thống nhất và ghi rõ kết quả.
+- Dùng tiền tố `feat`, `fix`, `docs` theo loại thay đổi; không đưa `.env` hoặc credential thật vào Git.
