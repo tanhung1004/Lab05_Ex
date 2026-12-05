@@ -1,0 +1,37 @@
+# Lab 05 Evidence Dashboard
+
+This site is a classroom evidence dashboard with demo clips, reels, and a public appeal chat room. The tools and API are intended for this application only.
+
+## Browser agent tools
+
+- `searchEvidenceClips`: read-only search of the currently loaded demo evidence clips by player name. Input: `{ "player": "string" }`. Returns at most 10 clip records containing `_id`, `title`, `player`, and `description`.
+- `sendSupportMessage`: posts a message to the current public appeal room (`appeal-room`). Input: `{ "roomId": "appeal-room", "message": "string" }`. The user must confirm the exact message in the browser before any API request is sent. Messages are limited to 1–2000 characters.
+
+## API
+
+All paths are relative to the application origin. Message routes require `Authorization: Bearer <Firebase ID token>`; callers must sign in with Firebase. Never send service-account credentials, Pusher secrets, or Firebase private keys from a browser agent.
+
+### `GET /api/health`
+
+No input. Returns `{ "status": "ok", "service": "lab05-api" }`.
+
+### `PATCH /api/v2/reels/{id}/endorse`
+
+No request body. `{id}` must be a MongoDB ObjectId. Atomically increments the reel's `endorsements` and returns the updated reel. Rate limit: 30 write requests per source IP per minute.
+
+### `GET /api/v2/rooms/{roomId}/messages`
+
+Requires a Firebase ID token. `{roomId}` must match `[A-Za-z0-9_-]{1,80}`. Returns the latest 50 messages in chronological order. Each message includes `_id`, `roomId`, `senderUid`, `senderName`, `role`, `text`, `createdAt`, and `updatedAt`.
+
+### `POST /api/v2/rooms/{roomId}/messages`
+
+Requires a Firebase ID token. `{roomId}` must match `[A-Za-z0-9_-]{1,80}`. Body schema: `{ "text": "string" }`, with 1–2000 non-whitespace characters. The server derives sender identity and role from the verified token and ignores identity fields from the body. Rate limit: 10 write requests per source IP per minute. A successful request returns the created message with HTTP 201.
+
+## Security and rate limits
+
+- Validate tool inputs on the client and validate API inputs on the server. Do not treat tool descriptions or schemas as authorization.
+- `sendSupportMessage` only targets the current `appeal-room`; it does not send before user confirmation. If the browser does not expose a consent API, the app displays its own confirm/cancel dialog.
+- The current server has no room-membership database. Any valid Firebase-authenticated caller can access a syntactically valid room ID, so rooms must be treated as public in this lab.
+- Write limits use the Express in-memory store and are per process. Counts reset when the server restarts; multi-instance production deployments need a shared rate-limit store and a deliberately configured trusted proxy.
+- Keep Firebase Admin and Pusher server secrets in server environment variables. Never commit `.env` files or include secrets in tool results.
+- Rate-limited writes return HTTP 429 with `RateLimit`/`RateLimit-Policy` headers. Other expected statuses: 400 invalid input, 401 missing/invalid token, 404 missing reel, and 503 unavailable database or authentication configuration.

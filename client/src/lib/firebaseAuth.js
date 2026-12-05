@@ -32,3 +32,13 @@ function getConfiguredAuth() {
 export function signInWithGoogle() {
   return signInWithPopup(getConfiguredAuth(), new GoogleAuthProvider());
 }
+
+export async function getFirebaseIdToken() {
+  const user = getConfiguredAuth().currentUser;
+
+  if (!user) {
+    throw new Error('Sign in before sending a message.');
+  }
+
+  return user.getIdToken();
+}

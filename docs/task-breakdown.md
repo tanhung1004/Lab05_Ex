@@ -89,9 +89,9 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [ ] Chốt chính sách phân quyền thành viên theo room (bài chưa cung cấp nguồn dữ liệu/claim thành viên); hiện API yêu cầu token hợp lệ và giới hạn truy vấn theo roomId.
 - **Commit gợi ý:** `feat(exercise-2.2): stream messages and verify API tokens`
 
-## Exercise 3.1 — React Tools qua `navigator.modelContext`
+## Exercise 3.1 — React Tools qua `modelContext`
 
-- [x] Feature-detect `navigator.modelContext` và các hàm đăng ký; không giả định API có mặt ở mọi browser.
+- [x] Feature-detect `document.modelContext` trước, fallback `navigator.modelContext`; không giả định API có mặt ở mọi browser.
 - [x] Đăng ký tool chỉ đọc `searchEvidenceClips`, mô tả input `player` và schema tham số.
 - [x] Dùng chung `queryEvidenceClips` với UI; tìm theo player, xác thực input và giới hạn kết quả tối đa 10 clip.
 - [x] Unregister tool khi component/hook unmount, kể cả khi đăng ký bất đồng bộ vừa hoàn tất.
@@ -101,11 +101,13 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 
 ## Exercise 3.2 — Human-in-the-Loop, `llms.txt` & React Upgrade
 
-- [ ] Với tool làm thay đổi state, gọi `requestUserInteraction` dạng confirm trước request mạng; hủy nếu người dùng từ chối.
-- [ ] Tạo `public/llms.txt` mô tả API, schema, giới hạn tần suất và chính sách bảo mật; nội dung phải khớp server.
-- [ ] Thay styled-components và phosphor-react theo yêu cầu đề bằng CSS Modules/Tailwind và lucide-react; chỉ thêm dependency khi bắt đầu task này.
-- [ ] Rà soát bảo mật: validate input phía server, giới hạn tốc độ phù hợp, không đưa secret vào client.
-- [ ] Kiểm tra luồng confirm/cancel, tài liệu discovery và bản build.
+- [x] Tool gửi hỗ trợ yêu cầu `requestUserInteraction` nếu browser có; nếu thiếu, mở confirm/cancel trong UI và chỉ gọi API sau khi xác nhận.
+- [x] Tạo `client/public/llms.txt` mô tả API/schema, giới hạn tốc độ và chính sách bảo mật khớp routes hiện tại.
+- [x] Dùng CSS Module và lucide-react cho hộp xác nhận; rà soát thấy styled-components/phosphor-react không có trong repo; nâng React/React DOM lên 19.3.1.
+- [x] Validate nội dung phía server, thêm giới hạn 30 endorse/phút/IP và 10 message/phút/IP; ghi rõ secret chỉ ở server.
+- [x] Smoke test API: các lần ghi vượt ngưỡng trả 429; `client/public/llms.txt` có trong build output.
+- [ ] Trên browser hỗ trợ WebMCP/Firebase, kiểm tra confirm/cancel không gửi request khi hủy, gửi thành công sau xác nhận và tool cleanup khi rời trang.
+- [ ] Kiểm tra render dialog responsive/accessibility trên browser.
 - **Commit gợi ý:** `feat(exercise-3.2): add consent flow and agent guidance`
 
 ## Ranh giới tích hợp theo đề

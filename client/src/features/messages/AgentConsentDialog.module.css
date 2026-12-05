@@ -1,0 +1,73 @@
+.backdrop {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(3 8 16 / 72%);
+}
+
+.dialog {
+  width: min(100%, 520px);
+  padding: clamp(20px, 5vw, 32px);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  color: var(--text-main);
+  background: var(--surface);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 35%);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+}
+
+.heading h2 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 1.2rem;
+}
+
+.prompt {
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.actions button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  color: var(--text-main);
+  background: transparent;
+  cursor: pointer;
+}
+
+.actions .confirm {
+  border-color: var(--accent);
+  color: #08111e;
+  background: var(--accent);
+  font-weight: 700;
+}
+
+.actions button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .actions {
+    flex-direction: column-reverse;
+  }
+}

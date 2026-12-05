@@ -1,4 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import AgentConsentDialog from './AgentConsentDialog.jsx';
+import { useSupportMessageMcp } from '../../hooks/useSupportMessageMcp.js';
 import { useRealtimeRoom } from '../../hooks/useRealtimeRoom.js';
 import {
   isFirebaseAuthConfigured,
@@ -11,10 +13,39 @@ export default function RealtimeRoomPage() {
   const [messages, setMessages] = useState([]);
   const [userName, setUserName] = useState('');
   const [authError, setAuthError] = useState('');
+  const [pendingConfirmation, setPendingConfirmation] = useState(null);
+  const pendingConfirmationRef = useRef(null);
   const handleMessage = useCallback((message) => {
     setMessages((currentMessages) => [...currentMessages, message].slice(-50));
   }, []);
   const { isConfigured: isPusherConfigured } = useRealtimeRoom(roomId, handleMessage);
+  const requestPageConfirmation = useCallback((prompt, signal) => new Promise((resolve) => {
+    pendingConfirmationRef.current?.settle(false);
+    let settled = false;
+    const settle = (confirmed) => {
+      if (settled) return;
+      settled = true;
+      signal?.removeEventListener('abort', handleAbort);
+      if (pendingConfirmationRef.current?.settle === settle) {
+        pendingConfirmationRef.current = null;
+        setPendingConfirmation(null);
+      }
+      resolve(confirmed);
+    };
+    const handleAbort = () => settle(false);
+
+    pendingConfirmationRef.current = { prompt, settle };
+    setPendingConfirmation({ prompt, settle });
+    if (signal?.aborted) handleAbort();
+    else signal?.addEventListener('abort', handleAbort, { once: true });
+  }), []);
+  const agentToolStatus = useSupportMessageMcp(roomId, requestPageConfirmation);
+
+  useEffect(() => () => {
+    const pending = pendingConfirmationRef.current;
+    pendingConfirmationRef.current = null;
+    pending?.settle(false);
+  }, []);
 
   async function handleSignIn() {
     setAuthError('');
@@ -40,6 +71,13 @@ export default function RealtimeRoomPage() {
           {isPusherConfigured
             ? 'Đã cấu hình kết nối realtime.'
             : 'Realtime chưa cấu hình; thêm Pusher variables trong client/.env.local.'}
+        </p>
+        <p className="connection-status" role="status">
+          {agentToolStatus === 'ready'
+            ? 'Công cụ gửi hỗ trợ cho agent đã sẵn sàng; luôn cần xác nhận của bạn.'
+            : agentToolStatus === 'checking'
+              ? 'Đang kiểm tra hỗ trợ WebMCP…'
+              : 'WebMCP chưa khả dụng; chức năng realtime vẫn hoạt động bình thường.'}
         </p>
         <button
           className="theme-toggle"
@@ -69,6 +107,11 @@ export default function RealtimeRoomPage() {
           ))
         )}
       </section>
+      <AgentConsentDialog
+        prompt={pendingConfirmation?.prompt}
+        onConfirm={() => pendingConfirmation?.settle(true)}
+        onCancel={() => pendingConfirmation?.settle(false)}
+      />
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { queryEvidenceClips } from '../features/evidence/evidenceClips.js';
+import { getModelContext } from '../lib/modelContext.js';
 
 const TOOL_NAME = 'searchEvidenceClips';
 
@@ -7,12 +8,11 @@ export function useEvidenceMcp() {
   const [status, setStatus] = useState('checking');
 
   useEffect(() => {
-    const modelContext = typeof navigator === 'undefined' ? null : navigator.modelContext;
+    const modelContext = getModelContext();
 
     if (
       !modelContext
       || typeof modelContext.registerTool !== 'function'
-      || typeof modelContext.unregisterTool !== 'function'
     ) {
       setStatus('unsupported');
       return undefined;
@@ -20,13 +20,15 @@ export function useEvidenceMcp() {
 
     let disposed = false;
     let registered = false;
+    const registrationController = new AbortController();
 
     const unregister = () => {
       if (!registered) return;
       registered = false;
+      registrationController.abort();
 
       try {
-        const result = modelContext.unregisterTool(TOOL_NAME);
+        const result = modelContext.unregisterTool?.(TOOL_NAME);
         if (result && typeof result.catch === 'function') {
           result.catch(() => {});
         }
@@ -39,7 +41,7 @@ export function useEvidenceMcp() {
       const registration = modelContext.registerTool({
         name: TOOL_NAME,
         description: 'Search the evidence clips by player name. This tool only reads demo clip data.',
-        parameters: {
+        inputSchema: {
           type: 'object',
           properties: {
             player: {
@@ -52,7 +54,7 @@ export function useEvidenceMcp() {
           required: ['player'],
           additionalProperties: false,
         },
-        readOnlyHint: true,
+        annotations: { readOnlyHint: true },
         execute: async ({ player } = {}) => {
           if (typeof player !== 'string' || !player.trim() || player.length > 120) {
             throw new TypeError('player must be a non-empty string of at most 120 characters.');
@@ -60,7 +62,7 @@ export function useEvidenceMcp() {
 
           return queryEvidenceClips({ player, limit: 10 });
         },
-      });
+      }, { signal: registrationController.signal });
 
       Promise.resolve(registration).then(
         () => {
@@ -81,7 +83,8 @@ export function useEvidenceMcp() {
 
     return () => {
       disposed = true;
-      unregister();
+      registrationController.abort();
+      if (registered) unregister();
     };
   }, []);
 

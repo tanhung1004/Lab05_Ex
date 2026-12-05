@@ -2,6 +2,7 @@ import { Router } from 'express';
 import mongoose from 'mongoose';
 import Message from '../models/Message.js';
 import { requireFirebaseToken } from '../middleware/requireFirebaseToken.js';
+import { messagePostRateLimit } from '../middleware/writeRateLimit.js';
 
 const router = Router();
 const validRoomId = /^[a-zA-Z0-9_-]{1,80}$/;
@@ -30,7 +31,7 @@ router.get('/:roomId/messages', async (req, res) => {
   );
 });
 
-router.post('/:roomId/messages', async (req, res) => {
+router.post('/:roomId/messages', messagePostRateLimit, async (req, res) => {
   if (!validRoomId.test(req.params.roomId)) {
     return res.status(400).json({ error: 'Invalid room id.' });
   }
