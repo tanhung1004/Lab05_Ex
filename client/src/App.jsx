@@ -1,15 +1,81 @@
-export default function App() {
+import {
+  AppProvider,
+  useAppDispatch,
+  useAppState,
+} from './context/AppProvider.jsx';
+
+const tabs = [
+  { id: 'reels', label: 'Reels' },
+  { id: 'evidence', label: 'Evidence' },
+];
+
+function ThemeToggle() {
+  const dispatch = useAppDispatch();
+
+  return (
+    <button
+      className="theme-toggle"
+      type="button"
+      onClick={() => dispatch({ type: 'TOGGLE_THEME' })}
+    >
+      Chuyển giao diện
+    </button>
+  );
+}
+
+function TabNavigation() {
+  const { activeTab } = useAppState();
+  const dispatch = useAppDispatch();
+
+  return (
+    <nav className="tabs" aria-label="Khu vực nội dung">
+      {tabs.map((tab) => (
+        <button
+          key={tab.id}
+          className="tab"
+          type="button"
+          aria-current={activeTab === tab.id ? 'page' : undefined}
+          onClick={() => dispatch({ type: 'SET_ACTIVE_TAB', payload: tab.id })}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+function ActivePanel() {
+  const { activeTab } = useAppState();
+  const label = tabs.find((tab) => tab.id === activeTab)?.label ?? 'Reels';
+
+  return (
+    <section className="panel" aria-live="polite">
+      <p className="eyebrow">EXERCISE 0.1 · STATE MANAGEMENT</p>
+      <h1>{label}</h1>
+      <p className="intro">
+        Bộ khung useReducer thuần với context state và dispatch được tách riêng.
+      </p>
+    </section>
+  );
+}
+
+function DashboardShell() {
   return (
     <main className="welcome">
-      <p className="eyebrow">UIT · S3T · LAB 05</p>
-      <h1>Evidence Dashboard</h1>
-      <p className="intro">
-        Khung dự án đã sẵn sàng. Các màn hình và chức năng sẽ được thêm theo
-        từng exercise trong checklist.
-      </p>
-      <a href="/api/health" target="_blank" rel="noreferrer">
-        Kiểm tra kết nối API <span aria-hidden="true">↗</span>
-      </a>
+      <header className="topbar">
+        <p className="eyebrow">UIT · S3T · LAB 05</p>
+        <ThemeToggle />
+      </header>
+      <TabNavigation />
+      <ActivePanel />
     </main>
+  );
+}
+
+export default function App() {
+  return (
+    <AppProvider>
+      <DashboardShell />
+    </AppProvider>
   );
 }
