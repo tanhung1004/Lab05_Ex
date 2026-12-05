@@ -148,6 +148,12 @@ button {
   margin-top: 14px;
 }
 
+.agent-tool-status {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
 .evidence-results {
   margin-top: clamp(24px, 3cqi, 40px);
 }

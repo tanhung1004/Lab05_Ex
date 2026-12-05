@@ -91,11 +91,12 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 
 ## Exercise 3.1 — React Tools qua `navigator.modelContext`
 
-- [ ] Kiểm tra khả năng hỗ trợ `navigator.modelContext`; không giả định API có mặt ở mọi browser.
-- [ ] Đăng ký tool chỉ đọc `searchEvidenceClips`, mô tả input `player` và schema tham số.
-- [ ] Gọi cùng hàm truy vấn clips mà UI sử dụng, lọc/giới hạn dữ liệu trả về.
-- [ ] Unregister tool khi component/hook unmount.
-- [ ] Kiểm chứng graceful fallback khi WebMCP chưa được hỗ trợ.
+- [x] Feature-detect `navigator.modelContext` và các hàm đăng ký; không giả định API có mặt ở mọi browser.
+- [x] Đăng ký tool chỉ đọc `searchEvidenceClips`, mô tả input `player` và schema tham số.
+- [x] Dùng chung `queryEvidenceClips` với UI; tìm theo player, xác thực input và giới hạn kết quả tối đa 10 clip.
+- [x] Unregister tool khi component/hook unmount, kể cả khi đăng ký bất đồng bộ vừa hoàn tất.
+- [x] Hiển thị trạng thái fallback để trang evidence vẫn dùng được khi WebMCP thiếu hoặc lỗi.
+- [ ] Thử đăng ký/unregister trên browser có triển khai `navigator.modelContext`.
 - **Commit gợi ý:** `feat(exercise-3.1): expose read-only evidence search tool`
 
 ## Exercise 3.2 — Human-in-the-Loop, `llms.txt` & React Upgrade
