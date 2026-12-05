@@ -217,6 +217,67 @@ button {
   margin-top: 24px;
 }
 
+.message-page {
+  min-height: min(720px, calc(100dvh - 180px));
+}
+
+.message-heading h1 {
+  margin: 18px 0 0;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.message-heading .intro {
+  margin-top: 12px;
+}
+
+.message-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.connection-status {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.theme-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.message-error {
+  margin: 16px 0 0;
+  color: #dc2626;
+  line-height: 1.5;
+}
+
+.message-list {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  max-height: 44dvh;
+  overflow-y: auto;
+  margin-top: 24px;
+}
+
+.message-item {
+  padding: 14px 16px;
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+
+.message-item p {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
 .page-button {
   min-width: 88px;
   min-height: 44px;

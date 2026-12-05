@@ -13,7 +13,13 @@
     "build": "npm run build --workspace client",
     "start": "npm run start --workspace server"
   },
+  "dependencies": {
+    "firebase": "^13.4.0"
+  },
   "devDependencies": {
     "concurrently": "^9.1.2"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.14.7"
   }
 }

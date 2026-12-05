@@ -4,11 +4,13 @@ import {
   useAppState,
 } from './context/AppProvider.jsx';
 import EvidencePage from './features/evidence/EvidencePage.jsx';
+import RealtimeRoomPage from './features/messages/RealtimeRoomPage.jsx';
 import ReelsPage from './features/reels/ReelsPage.jsx';
 
 const tabs = [
   { id: 'reels', label: 'Reels' },
   { id: 'evidence', label: 'Evidence' },
+  { id: 'messages', label: 'Messages' },
 ];
 
 function ThemeToggle() {
@@ -55,6 +57,10 @@ function ActivePanel() {
 
   if (activeTab === 'reels') {
     return <ReelsPage />;
+  }
+
+  if (activeTab === 'messages') {
+    return <RealtimeRoomPage />;
   }
 
   const label = tabs.find((tab) => tab.id === activeTab)?.label ?? 'Reels';

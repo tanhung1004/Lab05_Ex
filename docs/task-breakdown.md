@@ -67,11 +67,14 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 
 ## Exercise 2.1 — WebSocket Cleanup & Firebase Modular SDK
 
-- [ ] Thay credential hardcode bằng biến `VITE_PUSHER_KEY` và `VITE_PUSHER_CLUSTER`; ghi tên biến vào env example, không ghi secret thật.
-- [ ] Tạo `useRealtimeRoom(roomId, onMessage)` với dependency chính xác `[roomId]`.
-- [ ] Khi cleanup: unbind handler, unsubscribe channel, disconnect client.
-- [ ] Chuyển Firebase Auth sang modular SDK: `initializeApp`, `getAuth`, `signInWithPopup`.
-- [ ] Rà soát luồng đăng nhập và cấu hình env cho môi trường local.
+- [x] Dùng `VITE_PUSHER_KEY` và `VITE_PUSHER_CLUSTER`; ghi biến cần thiết trong `client/.env.example`, không đưa credential thật vào repo.
+- [x] Tạo `useRealtimeRoom(roomId, onMessage)`; kết nối chỉ phụ thuộc `[roomId]`, callback mới được chuyển qua ref.
+- [x] Khi cleanup: unbind đúng handler, unsubscribe channel, disconnect client.
+- [x] Chuyển Firebase Auth sang modular SDK: `initializeApp`, `getAuth`, `signInWithPopup`.
+- [x] Thêm room UI, hiển thị tình trạng cấu hình; nút đăng nhập được khóa khi chưa có Firebase env.
+- [x] Build frontend thành công; `npm install` báo 0 vulnerabilities sau khi pin dependency đã vá.
+- [ ] Với Pusher env thật, xác nhận nhận message và cleanup khi đổi room/unmount.
+- [ ] Với Firebase project env thật, kiểm tra popup sign-in.
 - **Commit gợi ý:** `fix(exercise-2.1): clean realtime subscriptions and modernize auth`
 
 ## Exercise 2.2 — MongoDB Change Streams & Token-Verified API
