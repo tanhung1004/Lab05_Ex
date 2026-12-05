@@ -30,6 +30,7 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Tạo điều hướng tab; trang Evidence truyền danh sách clips vào grid.
 - [x] Cài dependency, chạy Vite và API; `npm run build` thành công, Vite trả HTTP 200 và `/api/health` trả trạng thái `ok`.
 - [ ] Rà soát trực quan responsive và trạng thái rỗng/lỗi trong browser.
+- [x] Kiểm tra nhanh Evidence ở viewport hẹp: grid vẫn hiển thị, không thấy tràn ngang; chưa bao phủ hết breakpoint và trạng thái rỗng/lỗi.
 - [ ] Dùng React DevTools Profiler: xác nhận đổi trang không render lại `ThemeToggle`; lưu lại cách kiểm chứng/kết quả.
 - [x] Có tối thiểu hai commit nguyên tử cho các thay đổi Sprint 1 theo đề (Exercise 0.1 và 0.2).
 - **Commit gợi ý:** `feat(sprint-1): integrate evidence dashboard shell`
@@ -43,7 +44,8 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Disconnect observer và pause video khi unmount.
 - [x] Dùng CSS keyframes cho marquee; thêm nút âm thanh semantic, accessible và điều khiển được bằng bàn phím.
 - [x] Build frontend thành công với `npm run build`.
-- [ ] Kiểm tra thực tế scroll snap và auto-play/pause trên browser.
+- [x] Kiểm tra trên Chrome: cuộn chuyển theo scroll-snap sang reel kế tiếp.
+- [ ] Xác nhận auto-play/pause khi video hoạt động: Chrome hiện `Unable to play media` cho các reel; video demo đang trỏ tới MP4 bên ngoài và URL chưa kiểm chứng được trong môi trường mạng hiện tại.
 - **Commit gợi ý:** `feat(exercise-1.1): add observer-driven vertical reels`
 
 ## Exercise 1.2 — Express 5, Mongoose 8 & Atomic `$inc`
@@ -96,6 +98,7 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Dùng chung `queryEvidenceClips` với UI; tìm theo player, xác thực input và giới hạn kết quả tối đa 10 clip.
 - [x] Unregister tool khi component/hook unmount, kể cả khi đăng ký bất đồng bộ vừa hoàn tất.
 - [x] Hiển thị trạng thái fallback để trang evidence vẫn dùng được khi WebMCP thiếu hoặc lỗi.
+- [x] Kiểm tra Chrome không có WebMCP: trạng thái fallback hiện rõ và tab Evidence vẫn sử dụng được.
 - [ ] Thử đăng ký/unregister trên browser có triển khai `document.modelContext` hoặc `navigator.modelContext`.
 - **Commit gợi ý:** `feat(exercise-3.1): expose read-only evidence search tool`
 
@@ -108,6 +111,7 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Smoke test API: các lần ghi vượt ngưỡng trả 429; `client/public/llms.txt` có trong build output.
 - [ ] Trên browser hỗ trợ WebMCP/Firebase, kiểm tra confirm/cancel không gửi request khi hủy, gửi thành công sau xác nhận và tool cleanup khi rời trang.
 - [ ] Kiểm tra render dialog responsive/accessibility trên browser.
+- [x] Kiểm tra trạng thái browser hiện tại: Pusher chưa cấu hình, WebMCP thiếu và nút Firebase login bị khóa đúng khi thiếu env.
 - **Commit gợi ý:** `feat(exercise-3.2): add consent flow and agent guidance`
 
 ## Ranh giới tích hợp theo đề
@@ -121,7 +125,8 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 
 - MongoDB local hiện là standalone: atomic endorsement đã được kiểm tra trên database tạm, còn Change Streams cần replica set.
 - Firebase/Pusher live flow cần cấu hình các biến trong `client/.env.example` và `server/.env.example`; các mẫu hiện để trống.
-- Browser thật cần kiểm tra scroll-pause, responsive/empty/error UI, React Profiler, WebMCP registration và confirm/cancel.
+- Còn cần kiểm tra scroll-pause khi có nguồn video phát được, đầy đủ responsive/empty/error UI, React Profiler, WebMCP registration và confirm/cancel.
+- Chrome hiện không tải được video demo MP4 bên ngoài (`Unable to play media`); request kiểm tra URL cũng không xác minh được qua mạng hiện tại. Scroll-snap đã quan sát hoạt động, nhưng chưa thể kết luận autoplay/pause.
 - Chưa có membership store cho rooms: API chấp nhận Firebase user hợp lệ với room ID đúng định dạng; chính sách private-room cần được chốt trước khi dùng dữ liệu riêng tư.
 
 ## Quy ước commit
