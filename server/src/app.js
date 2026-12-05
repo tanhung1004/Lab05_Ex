@@ -1,5 +1,6 @@
 import express from 'express';
 import reelRoutes from './routes/reels.js';
+import messageRoutes from './routes/messages.js';
 
 const app = express();
 
@@ -10,6 +11,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/v2/reels', reelRoutes);
+app.use('/api/v2/rooms', messageRoutes);
 
 app.use((err, _req, res, next) => {
   if (res.headersSent) {

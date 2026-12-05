@@ -79,12 +79,14 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 
 ## Exercise 2.2 — MongoDB Change Streams & Token-Verified API
 
-- [ ] Chuẩn hóa message schema: `roomId`, `senderUid`, `senderName`, `role`, nội dung và `timestamps: true`.
-- [ ] Mở Change Stream chỉ cho insert; phát full document và `_id` ổn định cho client.
-- [ ] Đăng ký listener/error handling và đóng stream khi server tắt.
-- [ ] Đọc runtime keys từ `process.env`; cấu hình Firebase Admin phía server.
-- [ ] Middleware xác thực Firebase ID token trước các route được bảo vệ.
-- [ ] Kiểm tra quyền theo room và không trả dữ liệu nhạy cảm trong lỗi.
+- [x] Chuẩn hóa message schema: `roomId`, `senderUid`, `senderName`, `role`, nội dung và `timestamps: true`.
+- [x] Mở Change Stream chỉ cho insert; phát full document và `_id` ổn định cho client.
+- [x] Đăng ký listener/error handling và đóng stream khi server tắt.
+- [x] Đọc runtime keys từ `process.env`; cấu hình Firebase Admin phía server.
+- [x] Middleware xác thực Firebase ID token trước các route được bảo vệ.
+- [x] Chỉ nhận nội dung từ body; lấy danh tính/role từ token đã xác minh và không trả chi tiết credential trong lỗi.
+- [ ] Với MongoDB replica set, Firebase và Pusher đã cấu hình, kiểm tra tạo message, lịch sử, Change Stream và token sai/hết hạn.
+- [ ] Chốt chính sách phân quyền thành viên theo room (bài chưa cung cấp nguồn dữ liệu/claim thành viên); hiện API yêu cầu token hợp lệ và giới hạn truy vấn theo roomId.
 - **Commit gợi ý:** `feat(exercise-2.2): stream messages and verify API tokens`
 
 ## Exercise 3.1 — React Tools qua `navigator.modelContext`
