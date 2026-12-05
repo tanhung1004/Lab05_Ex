@@ -29,8 +29,8 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Ghép Provider từ Exercise 0.1 với grid từ Exercise 0.2 trong một UI shell.
 - [x] Tạo điều hướng tab; trang Evidence truyền danh sách clips vào grid.
 - [x] Cài dependency, chạy Vite và API; `npm run build` thành công, Vite trả HTTP 200 và `/api/health` trả trạng thái `ok`.
-- [ ] Rà soát trực quan responsive và trạng thái rỗng/lỗi trong browser.
-- [x] Kiểm tra nhanh Evidence ở viewport hẹp: grid vẫn hiển thị, không thấy tràn ngang; chưa bao phủ hết breakpoint và trạng thái rỗng/lỗi.
+- [x] Rà soát Chrome ở viewport khoảng 800px và 512px CSS: Evidence co từ ba cột về một cột, không thấy tràn ngang; Messages hiện empty/config states.
+- [x] Kiểm tra pagination trang 1→2, error alert khi API trả 503, và empty state + `Trang 1 / 1` bằng SSR render.
 - [ ] Dùng React DevTools Profiler: xác nhận đổi trang không render lại `ThemeToggle`; lưu lại cách kiểm chứng/kết quả.
 - [x] Có tối thiểu hai commit nguyên tử cho các thay đổi Sprint 1 theo đề (Exercise 0.1 và 0.2).
 - **Commit gợi ý:** `feat(sprint-1): integrate evidence dashboard shell`
@@ -45,7 +45,9 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Dùng CSS keyframes cho marquee; thêm nút âm thanh semantic, accessible và điều khiển được bằng bàn phím.
 - [x] Build frontend thành công với `npm run build`.
 - [x] Kiểm tra trên Chrome: cuộn chuyển theo scroll-snap sang reel kế tiếp.
-- [ ] Xác nhận auto-play/pause khi video hoạt động: Chrome hiện `Unable to play media` cho các reel; video demo đang trỏ tới MP4 bên ngoài và URL chưa kiểm chứng được trong môi trường mạng hiện tại.
+- [x] Thay URL MP4 bên ngoài bằng video demo cục bộ; Chrome phát được và các frame thay đổi giữa hai ảnh chụp.
+- [x] Cuộn qua reel tiếp theo: scroll-snap chuyển clip 01→02; Chrome Media Internals ghi nhận các player không active là `kSuspended`/`kPause`.
+- [ ] Thay clip pattern tổng hợp bằng handcam footage được cung cấp/cho phép sử dụng.
 - **Commit gợi ý:** `feat(exercise-1.1): add observer-driven vertical reels`
 
 ## Exercise 1.2 — Express 5, Mongoose 8 & Atomic `$inc`
@@ -63,7 +65,7 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Kết nối nút endorse trong `ReelCard` với endpoint PATCH.
 - [x] Đồng bộ số lượt trả về và xử lý trạng thái đang gửi/lỗi.
 - [x] Build frontend thành công sau khi nối API.
-- [ ] Cuộn nhanh qua reels để xác nhận video ngoài viewport tự pause.
+- [x] Cuộn qua reels trên Chrome; Media Internals xác nhận player không active đã pause/suspend.
 - [x] Gửi 20 thao tác endorse đồng thời; các response có count 1–20 và tổng persisted bằng 20.
 - **Commit gợi ý:** `feat(sprint-2): connect reels to atomic endorsement API`
 
@@ -111,6 +113,7 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 - [x] Smoke test API: các lần ghi vượt ngưỡng trả 429; `client/public/llms.txt` có trong build output.
 - [ ] Trên browser hỗ trợ WebMCP/Firebase, kiểm tra confirm/cancel không gửi request khi hủy, gửi thành công sau xác nhận và tool cleanup khi rời trang.
 - [ ] Kiểm tra render dialog responsive/accessibility trên browser.
+- [x] SSR kiểm tra dialog có `role="alertdialog"`, `aria-modal`, label/description; CSS có breakpoint 420px.
 - [x] Kiểm tra trạng thái browser hiện tại: Pusher chưa cấu hình, WebMCP thiếu và nút Firebase login bị khóa đúng khi thiếu env.
 - **Commit gợi ý:** `feat(exercise-3.2): add consent flow and agent guidance`
 
@@ -125,8 +128,8 @@ Làm theo thứ tự bên dưới. Mỗi exercise là một đơn vị làm vi�
 
 - MongoDB local hiện là standalone: atomic endorsement đã được kiểm tra trên database tạm, còn Change Streams cần replica set.
 - Firebase/Pusher live flow cần cấu hình các biến trong `client/.env.example` và `server/.env.example`; các mẫu hiện để trống.
-- Còn cần kiểm tra scroll-pause khi có nguồn video phát được, đầy đủ responsive/empty/error UI, React Profiler, WebMCP registration và confirm/cancel.
-- Chrome hiện không tải được video demo MP4 bên ngoài (`Unable to play media`); request kiểm tra URL cũng không xác minh được qua mạng hiện tại. Scroll-snap đã quan sát hoạt động, nhưng chưa thể kết luận autoplay/pause.
+- Còn cần React DevTools Profiler, browser hỗ trợ WebMCP để xác nhận register/unregister và consent confirm/cancel, cùng Firebase/Pusher + MongoDB replica set cho realtime end-to-end.
+- `client/public/videos/demo-reel.mp4` là clip pattern tổng hợp cục bộ 60fps để kiểm tra autoplay/scroll; thay bằng handcam footage được phép dùng trước khi nộp nếu đề yêu cầu clip thật.
 - Chưa có membership store cho rooms: API chấp nhận Firebase user hợp lệ với room ID đúng định dạng; chính sách private-room cần được chốt trước khi dùng dữ liệu riêng tư.
 
 ## Quy ước commit

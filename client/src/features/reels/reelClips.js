@@ -1,5 +1,6 @@
-const sampleVideo =
-  'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+// Local synthetic footage keeps the reel lifecycle demo working without network access.
+// Replace this sample with approved handcam footage when it is available.
+const sampleVideo = '/videos/demo-reel.mp4';
 
 export const demoReels = [
   {
